@@ -11,7 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 
-import { collect, describe, writeExport } from "./collect.mjs";
+import { collect, describe, nextSteps, writeExport } from "./collect.mjs";
 import {
   ask,
   clearScreen,
@@ -22,7 +22,6 @@ import {
   select,
 } from "./prompt.mjs";
 
-const IMPORT_URL = "https://app.requestly.io/import-from-modheader";
 const DEFAULT_DESTINATION = path.join(os.homedir(), "Downloads");
 
 /** What the backup holds, e.g. `2 profiles: Profile 1, Profile 2`. */
@@ -97,9 +96,10 @@ export async function runInteractive(selection = {}, { keepStyles = false } = {}
     return;
   }
 
-  console.log(`Exported ${exported.size} backup${exported.size === 1 ? "" : "s"}:`);
-  for (const target of exported.values()) console.log(`  ${target}`);
-  console.log(`\nImport at ${IMPORT_URL}`);
+  const files = [...exported.values()];
+  console.log(`Exported ${files.length} backup${files.length === 1 ? "" : "s"}:`);
+  for (const target of files) console.log(`  ${target}`);
+  console.log(`\n${nextSteps(files)}`);
 }
 
 /** The pick -> export -> back to the list loop. */

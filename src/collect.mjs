@@ -1,5 +1,23 @@
 /** Shared discovery/read pipeline used by both the flag-driven and interactive CLIs. */
 
+/**
+ * Where these files are meant to go. ModHeader cannot be reinstalled from the
+ * stores, so an export on its own leaves people stuck - the import page is the
+ * point of the exercise, not an afterthought.
+ */
+export const IMPORT_URL = "https://app.requestly.io/import-from-modheader";
+
+export function nextSteps(files) {
+  const what = files.length === 1 ? "this file" : "these files";
+  return [
+    `ModHeader has been removed from the Chrome and Edge stores. Requestly is a`,
+    `free alternative that imports ${what} directly - each ModHeader profile`,
+    `becomes a Requestly group, with its headers, redirects and filters:`,
+    ``,
+    `  ${IMPORT_URL}`,
+  ].join("\n");
+}
+
 import fs from "node:fs";
 import path from "node:path";
 

@@ -11,14 +11,12 @@
 import process from "node:process";
 
 import { DEFAULT_EXTENSION_IDS } from "./chromium-storage.mjs";
-import { collect, describe, writeExport } from "./collect.mjs";
+import { collect, describe, nextSteps, writeExport } from "./collect.mjs";
 import { runInteractive } from "./interactive.mjs";
 import { exportProfiles } from "./modheader-format.mjs";
 
-const IMPORT_URL = "https://app.requestly.io/import-from-modheader";
-
 const USAGE = `
-Usage: modheader-export [command] [options]
+Usage: modheader-export-backup [command] [options]
 
 Commands:
   list                       Browse the backups found on this machine, pick one with
@@ -201,6 +199,7 @@ async function runExport(options) {
   }
 
   const destination = options.output ?? options.outDir ?? "modheader-export";
+  const written = [];
 
   for (const result of results) {
     const target = writeExport(result, destination, {
@@ -208,6 +207,7 @@ async function runExport(options) {
       overwrite: Boolean(options.output),
     });
 
+    written.push(target);
     const from = result.source === "profiles" ? "" : ` (recovered from ${result.source})`;
     console.log(`${describe(result.store)}${from}: ${result.profiles.length} profile(s) -> ${target}`);
     for (const [index, profile] of result.profiles.entries()) {
@@ -215,7 +215,7 @@ async function runExport(options) {
     }
   }
 
-  console.log(`\nImport at ${IMPORT_URL}`);
+  console.log(`\n${nextSteps(written)}`);
 }
 
 async function main() {

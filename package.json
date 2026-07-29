@@ -1,5 +1,5 @@
 {
-  "name": "modheader-backup-to-requestly",
+  "name": "modheader-export-backup",
   "version": "1.0.0",
   "description": "Export ModHeader profiles from browser storage into ModHeader's own JSON format, for import into Requestly",
   "scripts": {
@@ -13,8 +13,8 @@
     "classic-level": "^3.0.0"
   },
   "bin": {
-    "modheader-export": "src/cli.mjs",
-    "modheader-backup-to-requestly": "src/cli.mjs"
+    "modheader-export-backup": "src/cli.mjs",
+    "modheader-export": "src/cli.mjs"
   },
   "engines": {
     "node": ">=20"
