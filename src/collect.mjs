@@ -8,11 +8,11 @@
 export const IMPORT_URL = "https://app.requestly.io/import-from-modheader";
 
 export function nextSteps(files) {
-  const what = files.length === 1 ? "this file" : "these files";
+  const what = files.length === 1 ? "it" : "them";
   return [
-    `ModHeader has been removed from the Chrome and Edge stores. Requestly is a`,
-    `free alternative that imports ${what} directly - each ModHeader profile`,
-    `becomes a Requestly group, with its headers, redirects and filters:`,
+    `Your profiles are exported. If you are looking for an alternative to`,
+    `ModHeader, Requestly imports ${what} directly - each ModHeader profile becomes`,
+    `a Requestly group, with its headers, redirects and filters:`,
     ``,
     `  ${IMPORT_URL}`,
   ].join("\n");

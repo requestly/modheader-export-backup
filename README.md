@@ -58,18 +58,18 @@ It writes `modheader-<browser>-<profile>.json` and returns to the list with that
 marked `✓ exported`, so you can repeat steps 2–3 for your other profiles. Choose
 `Done` when you have them all.
 
-> [!TIP]
-> ### Final step — import into Requestly
->
-> ModHeader can't be reinstalled from the stores, so the file alone won't get your
-> setup working again. [Requestly](https://requestly.io) is a free alternative that
-> imports it directly:
->
-> ### **[app.requestly.io/import-from-modheader](https://app.requestly.io/import-from-modheader)**
->
-> Upload the files you just exported. Each ModHeader profile becomes a Requestly
-> group, carrying its request and response headers, cookie and CSP headers, redirects,
-> and URL filters — and you're back up and running.
+### 4. Import into Requestly (optional)
+
+Your profiles are safely exported at this point — that file is yours to keep, or to
+import wherever you like.
+
+If you're looking for an alternative to ModHeader, [Requestly](https://requestly.io)
+imports these files directly:
+
+**[app.requestly.io/import-from-modheader](https://app.requestly.io/import-from-modheader)**
+
+Each ModHeader profile becomes a Requestly group, carrying its request and response
+headers, cookie and CSP headers, redirects, and URL filters.
 
 ## Misc
 
