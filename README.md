@@ -71,9 +71,7 @@ imports these files directly:
 Each ModHeader profile becomes a Requestly group, carrying its request and response
 headers, cookie and CSP headers, redirects, and URL filters.
 
-## Misc
-
-### Browsers supported
+## Browsers supported
 
 - Chrome — stable, Beta, Dev, Canary
 - Chromium
@@ -89,7 +87,7 @@ are picked up too.
 
 Firefox is not supported — it stores extension data in a completely different format.
 
-### Nothing found?
+## Nothing found?
 
 - Run it with `--list` to see every store that was detected.
 - If your browser runs with a custom profile location, point at it with
@@ -97,7 +95,7 @@ Firefox is not supported — it stores extension data in a completely different 
 - If ModHeader was fully uninstalled a while ago, your browser may have already deleted
   its storage — in which case there is nothing left to recover.
 
-### Scripting it
+## Scripting it
 
 `export` does the same thing without prompting, and takes `--browser`, `--profile`,
 `--output` and friends. Run `--help` for the full list.
@@ -106,13 +104,13 @@ Firefox is not supported — it stores extension data in a completely different 
 npx @requestly/modheader-export-backup export --browser chrome --profile Testing --output modheader.json
 ```
 
-### Your exported data
+## Your exported data
 
 Exported files contain whatever your ModHeader profiles contained, which often means
 `Authorization` headers and session cookies. Treat them like credentials, and don't
 commit them anywhere.
 
-### Development
+## Development
 
 ```bash
 npm install
@@ -120,6 +118,6 @@ npm start          # the interactive CLI
 npm test           # end-to-end test against the real extension
 ```
 
-### License
+## License
 
 MIT
