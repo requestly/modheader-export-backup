@@ -1,19 +1,22 @@
 # modheader-export-backup
 
-Get your ModHeader profiles out of your browser and into
-[Requestly](https://app.requestly.io/import-from-modheader) — even though ModHeader
-itself can no longer be run.
+Export your ModHeader profiles without ModHeader.
 
 ```bash
 npx @requestly/modheader-export-backup
 ```
 
-ModHeader was pulled from the Chrome Web Store and Edge Add-ons in mid-2026, so the
-usual **Export → Download JSON** button is out of reach. Your profiles are still on
-disk, though. This reads them and writes the same export file ModHeader would have,
-which Requestly imports directly.
+## Overview
 
-## How to use it
+ModHeader was pulled from the Chrome Web Store and Edge Add-ons in mid-2026, so its
+**Export → Download JSON** button is out of reach — you can't export from an extension
+you can't open.
+
+Your profiles are still sitting in your browser profile on disk. This CLI reads them
+and writes the exact same export file ModHeader would have, which
+[Requestly](https://app.requestly.io/import-from-modheader) imports directly.
+
+## How to export
 
 ### 1. Run it
 
@@ -21,8 +24,8 @@ which Requestly imports directly.
 npx @requestly/modheader-export-backup
 ```
 
-You need [Node.js](https://nodejs.org) 20 or newer. Nothing is installed permanently,
-and you can leave your browser open — nothing is written to the browser profile.
+Needs [Node.js](https://nodejs.org) 20 or newer. Nothing is installed permanently, and
+you can leave your browser open — nothing is written to your browser profile.
 
 ### 2. Pick a browser profile
 
@@ -55,81 +58,61 @@ It writes `modheader-<browser>-<profile>.json` and returns to the list with that
 marked `✓ exported`, so you can repeat steps 2–3 for your other profiles. Choose
 `Done` when you have them all.
 
-### 4. Import into Requestly
+> [!TIP]
+> ### Final step — import into Requestly
+>
+> ModHeader can't be reinstalled from the stores, so the file alone won't get your
+> setup working again. [Requestly](https://requestly.io) is a free alternative that
+> imports it directly:
+>
+> ### **[app.requestly.io/import-from-modheader](https://app.requestly.io/import-from-modheader)**
+>
+> Upload the files you just exported. Each ModHeader profile becomes a Requestly
+> group, carrying its request and response headers, cookie and CSP headers, redirects,
+> and URL filters — and you're back up and running.
 
-Go to **<https://app.requestly.io/import-from-modheader>** and upload the files you
-just exported.
+## Misc
 
-Each ModHeader profile becomes a Requestly group, carrying its request and response
-headers, cookie and CSP headers, redirects, and URL filters. That's it — your setup
-works again, without ModHeader.
+### Browsers supported
 
-## Options
+- Chrome — stable, Beta, Dev, Canary
+- Chromium
+- Edge
+- Brave
+- Vivaldi
+- Opera
+- Arc
+- Dia
 
-The `export` command does the same thing without prompting:
+All user profiles of each are scanned, and sideloaded or unpacked copies of ModHeader
+are picked up too.
+
+Firefox is not supported — it stores extension data in a completely different format.
+
+### Nothing found?
+
+- Run it with `--list` to see every store that was detected.
+- If your browser runs with a custom profile location, point at it with
+  `--user-data-dir <path>`.
+- If ModHeader was fully uninstalled a while ago, your browser may have already deleted
+  its storage — in which case there is nothing left to recover.
+
+### Scripting it
+
+`export` does the same thing without prompting, and takes `--browser`, `--profile`,
+`--output` and friends. Run `--help` for the full list.
 
 ```bash
 npx @requestly/modheader-export-backup export --browser chrome --profile Testing --output modheader.json
 ```
 
-With no selection it writes one file per browser profile into `./modheader-export/`.
-
-```
-Usage: modheader-export-backup [command] [options]
-
-Commands:
-  list                       Interactive picker (default with no arguments)
-  export                     Non-interactive export driven by the flags below
-
-Selection (all optional; omitting one means "any"):
-  -b, --browser <name>       chrome, chrome-beta, chrome-dev, chrome-canary,
-                             chromium, edge, brave, vivaldi, opera, arc, dia.
-                             Repeatable.
-  -p, --profile <name>       Browser profile, by the name you see in the profile
-                             switcher ("Testing"), its signed-in email, or its
-                             directory ("Default", "Profile 11"). Repeatable.
-  -e, --extension-id <id>    Extension id to read. Only needed for a sideloaded or
-                             unpacked copy. Repeatable.
-  -u, --user-data-dir <path> Also scan this Chromium user data directory. Repeatable.
-
-Output:
-  -o, --output <file>        Write a single JSON file. Requires the selection to
-                             match exactly one browser profile.
-  -d, --out-dir <dir>        One file per browser profile (default: ./modheader-export)
-      --stdout               Print JSON to stdout instead of writing files
-
-Other:
-      --keep-styles          Keep each profile's colours, like ModHeader's
-                             "Keep styles" checkbox
-  -l, --list                 Print the ModHeader stores found and exit
-```
-
-`--profile` takes the name from your browser's profile switcher, so you never have to
-work out that the profile you call "Testing" lives in a directory called `Profile 11`.
-
-## Browser support
-
-Chrome (stable/beta/dev/canary), Chromium, Edge, Brave, Vivaldi, Opera, Arc, and Dia —
-all their user profiles are scanned. Sideloaded and unpacked copies of ModHeader are
-picked up too.
-
-Firefox is not supported: it stores extension data in a completely different format.
-
-## Nothing found?
-
-- Run `npx @requestly/modheader-export-backup --list` to see every store that was detected.
-- If your browser runs with a custom profile location, point at it with
-  `--user-data-dir <path>`.
-- If ModHeader was fully uninstalled some time ago, the browser may have already
-  deleted its storage — in which case there is nothing left to recover.
-
-## A note on your data
+### Your exported data
 
 Exported files contain whatever your ModHeader profiles contained, which often means
 `Authorization` headers and session cookies. Treat them like credentials, and don't
 commit them anywhere.
 
-## Development
+### Development
 
 ```bash
 npm install
@@ -137,6 +120,6 @@ npm start          # the interactive CLI
 npm test           # end-to-end test against the real extension
 ```
 
-## License
+### License
 
 MIT
