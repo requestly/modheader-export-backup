@@ -6,7 +6,7 @@
     "test": "node test/e2e-golden.mjs",
     "start": "node src/cli.mjs"
   },
-  "author": "",
+  "author": "Requestly (https://requestly.io)",
   "license": "MIT",
   "type": "module",
   "dependencies": {
