@@ -1,0 +1,49 @@
+{
+  "name": "modheader-backup-to-requestly",
+  "version": "1.0.0",
+  "description": "Export ModHeader profiles from browser storage into ModHeader's own JSON format, for import into Requestly",
+  "scripts": {
+    "test": "node test/e2e-golden.mjs",
+    "start": "node src/cli.mjs"
+  },
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "classic-level": "^3.0.0"
+  },
+  "bin": {
+    "modheader-export": "src/cli.mjs",
+    "modheader-backup-to-requestly": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/requestly/modheader-export-backup#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/requestly/modheader-export-backup.git"
+  },
+  "bugs": {
+    "url": "https://github.com/requestly/modheader-export-backup/issues"
+  },
+  "keywords": [
+    "modheader",
+    "requestly",
+    "http-headers",
+    "export",
+    "backup",
+    "chrome-extension",
+    "leveldb"
+  ],
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ]
+}

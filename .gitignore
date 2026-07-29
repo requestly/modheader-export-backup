@@ -1,0 +1,12 @@
+node_modules/
+
+# Exported ModHeader data - this is the user's own browser data and can contain
+# auth tokens. Never commit it.
+modheader-export/
+testbed-export/
+modheader*.json
+
+# Local scratch: downloaded browsers, the unpacked extension, testbed profile
+.work/
+test/artifacts/
+*.tgz
