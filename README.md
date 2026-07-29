@@ -5,7 +5,7 @@ Get your ModHeader profiles out of your browser and into
 itself can no longer be run.
 
 ```bash
-npx modheader-export-backup
+npx @requestly/modheader-export-backup
 ```
 
 ModHeader was pulled from the Chrome Web Store and Edge Add-ons in mid-2026, so the
@@ -13,24 +13,29 @@ usual **Export → Download JSON** button is out of reach. Your profiles are sti
 disk, though. This reads them and writes the same export file ModHeader would have,
 which Requestly imports directly.
 
-## Export your profiles
+## How to use it
+
+### 1. Run it
 
 ```bash
-npx modheader-export-backup
+npx @requestly/modheader-export-backup
 ```
 
-It lists every browser profile on your machine that has ModHeader data. Pick one with
-the arrow keys, type where you want the file (default `~/Downloads`), and it writes
-`modheader-<browser>-<profile>.json` — then returns to the list so you can do the next
-one. `Done` or `esc` exits.
+You need [Node.js](https://nodejs.org) 20 or newer. Nothing is installed permanently,
+and you can leave your browser open — nothing is written to the browser profile.
+
+### 2. Pick a browser profile
+
+It lists every browser profile on your machine that has ModHeader data. Move with the
+arrow keys and press enter.
 
 ```
 Found 2 ModHeader backups. Which one?
 
   BROWSER  BROWSER PROFILE  MODHEADER PROFILES IN IT
 ❯ chrome   Testing          2 profiles: Profile 1, Profile 2
-  edge     Person 2         1 profile: Profile 1  ✓ exported
-  Done
+  edge     Person 2         1 profile: Profile 1
+  Quit
 
 up/down move · enter select · esc cancel
 ```
@@ -38,21 +43,33 @@ up/down move · enter select · esc cancel
 One row per browser profile: which browser, which of that browser's profiles, and what
 ModHeader has stored in it.
 
-You can leave your browser open — nothing is written to the browser profile.
+### 3. Choose where to save it
 
-## Import into Requestly
+Press enter for `~/Downloads`, or type another folder.
 
-Open **<https://app.requestly.io/import-from-modheader>** and upload the files.
+```
+Export to [/Users/you/Downloads]
+```
+
+It writes `modheader-<browser>-<profile>.json` and returns to the list with that row
+marked `✓ exported`, so you can repeat steps 2–3 for your other profiles. Choose
+`Done` when you have them all.
+
+### 4. Import into Requestly
+
+Go to **<https://app.requestly.io/import-from-modheader>** and upload the files you
+just exported.
 
 Each ModHeader profile becomes a Requestly group, carrying its request and response
-headers, cookie and CSP headers, redirects, and URL filters.
+headers, cookie and CSP headers, redirects, and URL filters. That's it — your setup
+works again, without ModHeader.
 
 ## Options
 
 The `export` command does the same thing without prompting:
 
 ```bash
-npx modheader-export-backup export --browser chrome --profile Testing --output modheader.json
+npx @requestly/modheader-export-backup export --browser chrome --profile Testing --output modheader.json
 ```
 
 With no selection it writes one file per browser profile into `./modheader-export/`.
@@ -100,7 +117,7 @@ Firefox is not supported: it stores extension data in a completely different for
 
 ## Nothing found?
 
-- Run `npx modheader-export-backup --list` to see every store that was detected.
+- Run `npx @requestly/modheader-export-backup --list` to see every store that was detected.
 - If your browser runs with a custom profile location, point at it with
   `--user-data-dir <path>`.
 - If ModHeader was fully uninstalled some time ago, the browser may have already

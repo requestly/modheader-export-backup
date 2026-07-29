@@ -1,5 +1,5 @@
 {
-  "name": "modheader-export-backup",
+  "name": "@requestly/modheader-export-backup",
   "version": "1.0.0",
   "description": "Export ModHeader profiles from browser storage into ModHeader's own JSON format, for import into Requestly",
   "scripts": {
@@ -45,5 +45,8 @@
     "darwin",
     "linux",
     "win32"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
